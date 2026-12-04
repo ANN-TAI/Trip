@@ -23,9 +23,24 @@
   .share-hero-btn { display: inline-flex; align-items: center; gap: 8px; background: #14b8a6; color: #042f2e; border: none; padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 14px rgba(20, 184, 166, 0.35); transition: transform 0.15s ease, background 0.15s ease; }
   .share-hero-btn:hover { background: #2dd4bf; transform: translateY(-1px); }
   .url-pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(0,0,0,0.32); border: 1px solid rgba(255,255,255,0.2); padding: 9px 14px; border-radius: 999px; font-family: monospace; font-size: 12.5px; color: #99f6e4; cursor: pointer; }
+
+  /* Sticky Main Tabs */
+  .main-nav { position: sticky; top: 0; z-index: 40; background: rgba(250, 248, 245, 0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 12px 16px; }
+  .main-nav-inner { max-width: 960px; margin: 0 auto; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .main-nav-inner::-webkit-scrollbar { display: none; }
+  .main-tab { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; background: var(--surface); border: 1.5px solid var(--border); color: var(--text-muted); padding: 9px 16px; border-radius: 999px; font-size: 13.5px; font-weight: 700; cursor: pointer; transition: all 0.15s ease; }
+  .main-tab:hover { border-color: #a8a29e; color: var(--text); }
+  .main-tab.active { background: var(--text); color: #fff; border-color: var(--text); box-shadow: 0 4px 12px rgba(28, 25, 23, 0.16); }
+  .tab-count { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: rgba(0,0,0,0.08); color: inherit; }
+  .main-tab.active .tab-count { background: rgba(255,255,255,0.22); }
+
   .container { max-width: 960px; margin: 0 auto; padding: 24px 16px 0; }
-  .section-label { font-size: 13px; font-weight: 800; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
-  .featured-card { display: block; text-decoration: none; color: inherit; background: var(--surface); border: 1.5px solid var(--accent-border); border-radius: 20px; overflow: hidden; box-shadow: 0 10px 28px rgba(15, 118, 110, 0.1); margin-bottom: 32px; transition: transform 0.18s ease, box-shadow 0.18s ease; }
+  .tab-panel { display: block; animation: fadeIn 0.2s ease; }
+  .tab-panel.hidden { display: none; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .section-label { font-size: 13px; font-weight: 800; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; }
+  .featured-card { display: block; text-decoration: none; color: inherit; background: var(--surface); border: 1.5px solid var(--accent-border); border-radius: 20px; overflow: hidden; box-shadow: 0 10px 28px rgba(15, 118, 110, 0.1); margin-bottom: 24px; transition: transform 0.18s ease, box-shadow 0.18s ease; }
   .featured-card:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(15, 118, 110, 0.16); }
   .featured-banner { background: linear-gradient(120deg, #0f766e 0%, #115e59 55%, #1c1917 100%); color: #fff; padding: 22px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
   .status-badge { display: inline-flex; align-items: center; gap: 6px; background: #fef3c7; color: #92400e; font-size: 12px; font-weight: 800; padding: 4px 11px; border-radius: 999px; margin-bottom: 8px; }
@@ -38,20 +53,24 @@
   .featured-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #fff; text-decoration: none; font-size: 14.5px; font-weight: 700; padding: 12px 20px; border-radius: 12px; border: none; cursor: pointer; box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25); }
   .btn-secondary { display: inline-flex; align-items: center; gap: 6px; background: var(--surface-soft); color: var(--text); border: 1px solid var(--border); font-size: 13.5px; font-weight: 600; padding: 11px 16px; border-radius: 12px; cursor: pointer; text-decoration: none; }
+
   .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
   .filter-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; }
-  .filter-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
+  .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
-  .dest-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease; }
+  .dest-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; text-decoration: none; color: inherit; transition: transform 0.15s ease, border-color 0.15s ease; }
   .dest-card:hover { transform: translateY(-2px); border-color: #a8a29e; }
   .dest-card.hidden { display: none; }
   .dest-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
   .dest-icon { font-size: 30px; line-height: 1; }
   .dest-tag { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--surface-soft); color: var(--text-muted); }
+  .dest-tag.done { background: var(--accent-soft); color: var(--accent-dark); border: 1px solid var(--accent-border); }
   .dest-title { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
   .dest-en { font-size: 12px; color: var(--text-light); font-family: monospace; margin-bottom: 8px; }
   .dest-desc { font-size: 13.5px; color: var(--text-muted); margin-bottom: 14px; }
   .dest-footer { padding-top: 10px; border-top: 1px dashed var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-light); font-family: monospace; }
+
   .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
   .modal-backdrop.hidden { display: none; }
   .modal-card { background: #fff; max-width: 440px; width: 100%; border-radius: 18px; padding: 24px 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.25); }
@@ -85,110 +104,148 @@
   </div>
 </header>
 
+<!-- 分類切換 Tab 列 -->
+<nav class="main-nav">
+  <div class="main-nav-inner" id="mainTabBar">
+    <button type="button" class="main-tab active" data-tab="upcoming">
+      🔥 即將出發 <span class="tab-count">1</span>
+    </button>
+    <button type="button" class="main-tab" data-tab="past">
+      📚 歷史足跡 <span class="tab-count">2</span>
+    </button>
+    <button type="button" class="main-tab" data-tab="bucket">
+      🌍 未來旅遊夢想清單 <span class="tab-count">6</span>
+    </button>
+  </div>
+</nav>
+
 <main class="container">
-  <div class="section-label"><span>🔥 UPCOMING TRIP • 即將出發</span></div>
-  <a class="featured-card" href="./kyushu-2026/">
-    <div class="featured-banner">
-      <div>
-        <div class="status-badge">已規劃完成 • 2026/12/15 – 12/20</div>
-        <h2>🇯🇵 2026 九州自由行｜福岡・由布院・熊本</h2>
-        <div class="sub">6 天 5 夜完整互動行程手冊（成員：安安 &amp; 何何）</div>
+
+  <!-- TAB 1: UPCOMING TRIP -->
+  <section class="tab-panel" id="panel-upcoming">
+    <div class="section-label"><span>🔥 UPCOMING TRIP • 即將出發</span></div>
+    <a class="featured-card" href="./kyushu-2026/">
+      <div class="featured-banner">
+        <div>
+          <div class="status-badge">已規劃完成 • 2026/12/15 – 12/20</div>
+          <h2>🇯🇵 2026 九州自由行｜福岡・由布院・熊本</h2>
+          <div class="sub">6 天 5 夜完整互動行程手冊（成員：安安 &amp; 何何）</div>
+        </div>
       </div>
-    </div>
-    <div class="featured-body">
-      <div class="trip-meta-grid">
-        <div class="meta-item"><strong>🛫 航班（DEOKYR）</strong>星宇 JX842 去福岡 / JX847 熊本回</div>
-        <div class="meta-item"><strong>🏨 住宿（5 晚）</strong>博多東急REI・由布院榎屋旅館・相鐵熊本</div>
-        <div class="meta-item"><strong>🗺️ 精選亮點</strong>大濠公園晨跑・太宰府・由布院・熊本城</div>
+      <div class="featured-body">
+        <div class="trip-meta-grid">
+          <div class="meta-item"><strong>🛫 航班（DEOKYR）</strong>星宇 JX842 去福岡 / JX847 熊本回</div>
+          <div class="meta-item"><strong>🏨 住宿（5 晚）</strong>博多東急REI・由布院榎屋旅館・相鐵熊本</div>
+          <div class="meta-item"><strong>🗺️ 精選亮點</strong>大濠公園晨跑・太宰府・由布院・熊本城</div>
+        </div>
+        <div class="featured-actions">
+          <span class="btn-primary">開啟完整行程手冊 →</span>
+          <button type="button" class="btn-secondary" onclick="event.preventDefault(); event.stopPropagation(); copyText('https://ann-tai.github.io/Trip/kyushu-2026/')">
+            📋 複製九州手冊連結
+          </button>
+        </div>
       </div>
-      <div class="featured-actions">
-        <span class="btn-primary">開啟完整行程手冊 →</span>
-        <button type="button" class="btn-secondary" onclick="event.preventDefault(); event.stopPropagation(); copyText('https://ann-tai.github.io/Trip/kyushu-2026/')">
-          📋 複製九州手冊連結
-        </button>
-      </div>
-    </div>
-  </a>
-<div class="section-label"><span>📚 PAST TRIPS • 歷史足跡</span></div>
-  <div class="grid" style="margin-bottom: 32px;">
-    <a class="dest-card" href="./tokyo-2026/" style="text-decoration: none; color: inherit;">
-      <div>
-        <div class="dest-top"><span class="dest-icon">🗼</span><span class="dest-tag">2026/11/12 – 11/15</span></div>
-        <div class="dest-title">2026 東京＆富士山自由行</div>
-        <div class="dest-en">Tokyo &amp; Mt. Fuji, Japan</div>
-        <div class="dest-desc">4 天 3 夜東京市區、淺草晴空塔、河口湖富士山一日遊與新宿購物行程紀錄。</div>
-      </div>
-      <div class="dest-footer"><span>.../Trip/tokyo-2026/</span><span>開啟手冊 →</span></div>
     </a>
-  </div>
-  <div class="section-label"><span>🌍 BUCKET LIST • 未來旅遊夢想清單</span></div>
-  <div class="filter-bar" id="filterBar">
-    <button type="button" class="filter-btn active" data-cat="all">全部目的地 (6)</button>
-    <button type="button" class="filter-btn" data-cat="asia">亞洲・日本海島 (3)</button>
-    <button type="button" class="filter-btn" data-cat="longhaul">歐美・長程夢想 (3)</button>
-  </div>
+  </section>
 
-  <div class="grid" id="destGrid">
-    <div class="dest-card" data-cat="asia" onclick="openDreamModal('🇹🇭 清邁慢活之旅', 'chiangmai', '古城咖啡廳巡禮、週日夜市、大象友善體驗與泰北料理。')">
-      <div>
-        <div class="dest-top"><span class="dest-icon">🇹🇭</span><span class="dest-tag">待規劃</span></div>
-        <div class="dest-title">清邁</div>
-        <div class="dest-en">Chiang Mai, Thailand</div>
-        <div class="dest-desc">古城咖啡廳巡禮、尼曼區文創小店、週日夜市與清邁近郊山林放空。</div>
-      </div>
-      <div class="dest-footer"><span>.../Trip/chiangmai/</span><span>預覽 ↗</span></div>
+  <!-- TAB 2: PAST TRIPS (由新到舊排列) -->
+  <section class="tab-panel hidden" id="panel-past">
+    <div class="section-label"><span>📚 PAST TRIPS • 歷史足跡</span></div>
+    <div class="grid">
+      <a class="dest-card" href="./tokyo-2026/">
+        <div>
+          <div class="dest-top"><span class="dest-icon">🗼</span><span class="dest-tag done">2026/11/12 – 11/15</span></div>
+          <div class="dest-title">2026 東京＆富士山自由行</div>
+          <div class="dest-en">Tokyo &amp; Mt. Fuji, Japan</div>
+          <div class="dest-desc">4 天 3 夜東京市區、淺草晴空塔、河口湖富士山一日遊與新宿購物行程紀錄。</div>
+        </div>
+        <div class="dest-footer"><span>.../Trip/tokyo-2026/</span><span>開啟手冊 →</span></div>
+      </a>
+
+      <a class="dest-card" href="./aus-2026/">
+        <div>
+          <div class="dest-top"><span class="dest-icon">🇦🇺</span><span class="dest-tag done">2026/03/28 – 04/05</span></div>
+          <div class="dest-title">2026 澳洲雙城自由行｜墨爾本・雪梨</div>
+          <div class="dest-en">Melbourne &amp; Sydney, Australia</div>
+          <div class="dest-desc">9 天 8 夜普芬比利蒸汽火車、企鵝歸巢、藍山國家公園與雪梨皇家復活節農展會。</div>
+        </div>
+        <div class="dest-footer"><span>.../Trip/aus-2026/</span><span>開啟手冊 →</span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- TAB 3: BUCKET LIST -->
+  <section class="tab-panel hidden" id="panel-bucket">
+    <div class="section-label"><span>🌍 BUCKET LIST • 未來旅遊夢想清單</span></div>
+    <div class="filter-bar" id="filterBar">
+      <button type="button" class="filter-btn active" data-cat="all">全部目的地 (6)</button>
+      <button type="button" class="filter-btn" data-cat="asia">亞洲・日本海島 (3)</button>
+      <button type="button" class="filter-btn" data-cat="longhaul">歐美・長程夢想 (3)</button>
     </div>
 
-    <div class="dest-card" data-cat="asia" onclick="openDreamModal('🎆 長岡祭大花火大會', 'nagaoka', '日本三大花火之一，信濃川河畔震撼天地人煙火與越後湯澤美食。')">
-      <div>
-        <div class="dest-top"><span class="dest-icon">🎆</span><span class="dest-tag">季節限定 • 8月</span></div>
-        <div class="dest-title">長岡煙火</div>
-        <div class="dest-en">Nagaoka Fireworks, Niigata</div>
-        <div class="dest-desc">每年 8/2–8/3 新潟信濃川河畔，必看復興祈願煙火「鳳凰」與正三尺玉。</div>
+    <div class="grid" id="destGrid">
+      <div class="dest-card" data-cat="asia" onclick="openDreamModal('🇹🇭 清邁慢活之旅', 'chiangmai', '古城咖啡廳巡禮、週日夜市、大象友善體驗與泰北料理。')">
+        <div>
+          <div class="dest-top"><span class="dest-icon">🇹🇭</span><span class="dest-tag">待規劃</span></div>
+          <div class="dest-title">清邁</div>
+          <div class="dest-en">Chiang Mai, Thailand</div>
+          <div class="dest-desc">古城咖啡廳巡禮、尼曼區文創小店、週日夜市與清邁近郊山林放空。</div>
+        </div>
+        <div class="dest-footer"><span>.../Trip/chiangmai/</span><span>預覽 ↗</span></div>
       </div>
-      <div class="dest-footer"><span>.../Trip/nagaoka/</span><span>預覽 ↗</span></div>
-    </div>
 
-    <div class="dest-card" data-cat="asia" onclick="openDreamModal('🏝️ 宮古島跳島自駕', 'miyakojima', '宮古藍果凍海、伊良部大橋自駕、與那霸前濱海灘與浮潛體驗。')">
-      <div>
-        <div class="dest-top"><span class="dest-icon">🏝️</span><span class="dest-tag">海島度假</span></div>
-        <div class="dest-title">宮古島</div>
-        <div class="dest-en">Miyakojima, Okinawa</div>
-        <div class="dest-desc">絕美「宮古藍」漸層海岸、跨海大橋兜風、海龜共游與宮古牛燒肉。</div>
+      <div class="dest-card" data-cat="asia" onclick="openDreamModal('🎆 長岡祭大花火大會', 'nagaoka', '日本三大花火之一，信濃川河畔震撼天地人煙火與越後湯澤美食。')">
+        <div>
+          <div class="dest-top"><span class="dest-icon">🎆</span><span class="dest-tag">季節限定 • 8月</span></div>
+          <div class="dest-title">長岡煙火</div>
+          <div class="dest-en">Nagaoka Fireworks, Niigata</div>
+          <div class="dest-desc">每年 8/2–8/3 新潟信濃川河畔，必看復興祈願煙火「鳳凰」與正三尺玉。</div>
+        </div>
+        <div class="dest-footer"><span>.../Trip/nagaoka/</span><span>預覽 ↗</span></div>
       </div>
-      <div class="dest-footer"><span>.../Trip/miyakojima/</span><span>預覽 ↗</span></div>
-    </div>
 
-    <div class="dest-card" data-cat="longhaul" onclick="openDreamModal('🇺🇸 美國跨州自由行', 'usa', '美西國家公園自駕或紐約城市漫步、MLB 球賽與經典漢堡之旅。')">
-      <div>
-        <div class="dest-top"><span class="dest-icon">🇺🇸</span><span class="dest-tag">長程規劃</span></div>
-        <div class="dest-title">美國</div>
-        <div class="dest-en">United States</div>
-        <div class="dest-desc">美西大峽谷／優勝美地公路旅行，或紐約百老匯、美術館與城市探索。</div>
+      <div class="dest-card" data-cat="asia" onclick="openDreamModal('🏝️ 宮古島跳島自駕', 'miyakojima', '宮古藍果凍海、伊良部大橋自駕、與那霸前濱海灘與浮潛體驗。')">
+        <div>
+          <div class="dest-top"><span class="dest-icon">🏝️</span><span class="dest-tag">海島度假</span></div>
+          <div class="dest-title">宮古島</div>
+          <div class="dest-en">Miyakojima, Okinawa</div>
+          <div class="dest-desc">絕美「宮古藍」漸層海岸、跨海大橋兜風、海龜共游與宮古牛燒肉。</div>
+        </div>
+        <div class="dest-footer"><span>.../Trip/miyakojima/</span><span>預覽 ↗</span></div>
       </div>
-      <div class="dest-footer"><span>.../Trip/usa/</span><span>預覽 ↗</span></div>
-    </div>
 
-    <div class="dest-card" data-cat="longhaul" onclick="openDreamModal('🇮🇸 冰島環島追極光', 'iceland', '黃金圈、黑沙灘、藍湖溫泉、冰河湖健行與冬季極光狩獵。')">
-      <div>
-        <div class="dest-top"><span class="dest-icon">🇮🇸</span><span class="dest-tag">極光夢想</span></div>
-        <div class="dest-title">冰島</div>
-        <div class="dest-en">Iceland Ring Road</div>
-        <div class="dest-desc">一號公路環島自駕、傑古沙龍冰河湖、藍湖地熱溫泉與滿天極光。</div>
+      <div class="dest-card" data-cat="longhaul" onclick="openDreamModal('🇺🇸 美國跨州自由行', 'usa', '美西國家公園自駕或紐約城市漫步、MLB 球賽與經典漢堡之旅。')">
+        <div>
+          <div class="dest-top"><span class="dest-icon">🇺🇸</span><span class="dest-tag">長程規劃</span></div>
+          <div class="dest-title">美國</div>
+          <div class="dest-en">United States</div>
+          <div class="dest-desc">美西大峽谷／優勝美地公路旅行，或紐約百老匯、美術館與城市探索。</div>
+        </div>
+        <div class="dest-footer"><span>.../Trip/usa/</span><span>預覽 ↗</span></div>
       </div>
-      <div class="dest-footer"><span>.../Trip/iceland/</span><span>預覽 ↗</span></div>
-    </div>
 
-    <div class="dest-card" data-cat="longhaul" onclick="openDreamModal('🇲🇻 馬爾地夫水上屋放空', 'maldives', '一島一飯店水上別墅、印度洋浮潛看鯨鯊與無人沙洲日落晚餐。')">
-      <div>
-        <div class="dest-top"><span class="dest-icon">🇲🇻</span><span class="dest-tag">奢華海島</span></div>
-        <div class="dest-title">馬爾地夫</div>
-        <div class="dest-en">Maldives Overwater Villa</div>
-        <div class="dest-desc">一島一飯店水上屋直接跳進珊瑚礁海裡、水上飛機俯瞰環礁美景。</div>
+      <div class="dest-card" data-cat="longhaul" onclick="openDreamModal('🇮🇸 冰島環島追極光', 'iceland', '黃金圈、黑沙灘、藍湖溫泉、冰河湖健行與冬季極光狩獵。')">
+        <div>
+          <div class="dest-top"><span class="dest-icon">🇮🇸</span><span class="dest-tag">極光夢想</span></div>
+          <div class="dest-title">冰島</div>
+          <div class="dest-en">Iceland Ring Road</div>
+          <div class="dest-desc">一號公路環島自駕、傑古沙龍冰河湖、藍湖地熱溫泉與滿天極光。</div>
+        </div>
+        <div class="dest-footer"><span>.../Trip/iceland/</span><span>預覽 ↗</span></div>
       </div>
-      <div class="dest-footer"><span>.../Trip/maldives/</span><span>預覽 ↗</span></div>
+
+      <div class="dest-card" data-cat="longhaul" onclick="openDreamModal('🇲🇻 馬爾地夫水上屋放空', 'maldives', '一島一飯店水上別墅、印度洋浮潛看鯨鯊與無人沙洲日落晚餐。')">
+        <div>
+          <div class="dest-top"><span class="dest-icon">🇲🇻</span><span class="dest-tag">奢華海島</span></div>
+          <div class="dest-title">馬爾地夫</div>
+          <div class="dest-en">Maldives Overwater Villa</div>
+          <div class="dest-desc">一島一飯店水上屋直接跳進珊瑚礁海裡、水上飛機俯瞰環礁美景。</div>
+        </div>
+        <div class="dest-footer"><span>.../Trip/maldives/</span><span>預覽 ↗</span></div>
+      </div>
     </div>
-  </div>
+  </section>
+
 </main>
 
 <div id="dreamModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeDreamModal()">
@@ -209,6 +266,34 @@
 
 <script>
   const MAIN_URL = 'https://ann-tai.github.io/Trip/';
+
+  // 主分頁 Tab 切換邏輯 (支援 URL Hash 記憶，例如 #past / #bucket)
+  function switchMainTab(tabName) {
+    document.querySelectorAll('.main-tab').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
+    });
+    document.querySelectorAll('.tab-panel').forEach(panel => {
+      panel.classList.toggle('hidden', panel.id !== 'panel-' + tabName);
+    });
+  }
+
+  document.getElementById('mainTabBar').addEventListener('click', function(e) {
+    const btn = e.target.closest('.main-tab');
+    if (!btn) return;
+    const tabName = btn.getAttribute('data-tab');
+    switchMainTab(tabName);
+    if (history.replaceState) {
+      history.replaceState(null, '', '#' + tabName);
+    }
+  });
+
+  // 載入時若網址有 #past 或 #bucket 則自動切到該分頁
+  (function initTabFromHash() {
+    const hash = (window.location.hash || '').replace('#', '');
+    if (['upcoming', 'past', 'bucket'].includes(hash)) {
+      switchMainTab(hash);
+    }
+  })();
 
   function handleShare() {
     if (navigator.share) {
