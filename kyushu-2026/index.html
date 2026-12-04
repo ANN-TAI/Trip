@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 九州自由行｜福岡・由布院・熊本 6天5夜 旅遊行程手冊</title>
+<style>
+  :root {
+    --bg: #faf8f5; --surface: #ffffff; --surface-soft: #f4f1ea;
+    --text: #1c1917; --text-muted: #57534e; --text-light: #78716c;
+    --border: #e7e5e4; --accent: #0f766e; --accent-soft: #f0fdfa; --accent-border: #99f6e4;
+    --danger: #b91c1c; --danger-soft: #fef2f2; --danger-border: #fecaca;
+    --amber: #b45309; --amber-soft: #fffbeb; --amber-border: #fde68a;
+    --radius: 14px; --shadow: 0 2px 10px rgba(28, 25, 23, 0.05);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 48px; }
+  .hero { background: linear-gradient(135deg, #1c1917 0%, #292524 60%, #115e59 100%); color: #fff; padding: 26px 20px 24px; }
+  .hero-inner { max-width: 900px; margin: 0 auto; }
+  .hero-top-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .back-link { color: #99f6e4; text-decoration: none; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; background: rgba(255,255,255,0.1); padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18); }
+  .back-link:hover { background: rgba(255,255,255,0.2); }
+  .badge-top { display: inline-block; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22); padding: 4px 12px; border-radius: 999px; font-size: 12px; letter-spacing: 0.06em; }
+  .hero h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; }
+  .hero p { font-size: 14px; color: #d6d3d1; margin-bottom: 16px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .btn-allergy-hero { background: #dc2626; color: #fff; border: none; padding: 10px 16px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(220,38,38,0.35); }
+  .btn-share-hero { background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.3); padding: 10px 16px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .nav-bar { position: sticky; top: 0; z-index: 30; background: rgba(250, 248, 245, 0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 10px 16px; }
+  .nav-inner { max-width: 900px; margin: 0 auto; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .tab-btn { flex: 0 0 auto; border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .tab-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
+  .container { max-width: 900px; margin: 0 auto; padding: 20px 16px 0; }
+  .section-block { margin-bottom: 28px; }
+  .hidden { display: none !important; }
+  .overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+  .card-title { font-size: 15px; font-weight: 700; margin-bottom: 10px; }
+  .info-row { font-size: 13.5px; color: var(--text-muted); padding: 6px 0; border-bottom: 1px dashed var(--border); }
+  .info-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .info-row strong { color: var(--text); }
+  .copy-chip { display: inline-flex; align-items: center; gap: 4px; background: var(--surface-soft); border: 1px solid var(--border); border-radius: 6px; padding: 2px 8px; font-family: monospace; font-size: 12px; color: var(--text); cursor: pointer; margin-left: 4px; }
+  .allergy-banner { background: var(--danger-soft); border: 1.5px solid var(--danger-border); border-radius: var(--radius); padding: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .allergy-banner h3 { color: var(--danger); font-size: 15px; margin-bottom: 4px; }
+  .allergy-banner p { color: #7f1d1d; font-size: 13.5px; }
+  .btn-outline-danger { background: #fff; color: var(--danger); border: 1.5px solid var(--danger); padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .day-header { background: var(--surface); border-left: 5px solid var(--accent); border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; }
+  .day-tag { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.04em; }
+  .day-title { font-size: 18px; font-weight: 800; margin-top: 2px; }
+  .day-sub { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+  .timeline { display: flex; flex-direction: column; gap: 12px; }
+  .item-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 15px 16px; box-shadow: var(--shadow); display: flex; gap: 12px; align-items: flex-start; }
+  .item-card.done { opacity: 0.62; background: #fafaf9; }
+  .item-card.done .item-title { text-decoration: line-through; color: var(--text-light); }
+  .check-box { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
+  .item-body { flex: 1; min-width: 0; }
+  .item-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 5px; }
+  .time-pill { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 6px; }
+  .tag-pill { font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 6px; background: var(--surface-soft); color: var(--text-muted); }
+  .tag-saved { background: #fef3c7; color: #92400e; }
+  .item-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .item-desc { font-size: 13.5px; color: var(--text-muted); margin-bottom: 8px; }
+  .meta-box { background: var(--surface-soft); border-radius: 10px; padding: 9px 12px; font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
+  .meta-box div + div { margin-top: 4px; }
+  .allergy-note { background: var(--danger-soft); border: 1px solid var(--danger-border); color: var(--danger); border-radius: 8px; padding: 7px 10px; font-size: 12.5px; font-weight: 600; margin-bottom: 8px; }
+  .warn-note { background: var(--amber-soft); border: 1px solid var(--amber-border); color: var(--amber); border-radius: 8px; padding: 7px 10px; font-size: 12.5px; font-weight: 600; margin-bottom: 8px; }
+  .map-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .map-btn { display: inline-flex; align-items: center; gap: 5px; text-decoration: none; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 6px 11px; border-radius: 8px; font-size: 12.5px; font-weight: 600; }
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.65); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+  .modal-card { background: #fff; max-width: 460px; width: 100%; border-radius: 18px; padding: 24px 20px; border: 3px solid #dc2626; box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+  .modal-jp-title { color: #dc2626; font-size: 22px; font-weight: 900; text-align: center; margin-bottom: 12px; }
+  .modal-jp-box { background: #fef2f2; border: 1.5px solid #fecaca; border-radius: 12px; padding: 16px; font-size: 17px; font-weight: 700; line-height: 1.7; color: #1c1917; margin-bottom: 14px; }
+  .modal-zh { font-size: 13.5px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.6; }
+  .btn-close-modal { width: 100%; background: #1c1917; color: #fff; border: none; padding: 12px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #1c1917; color: #fff; padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; z-index: 120; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-top-row">
+      <a class="back-link" href="../">← 返回旅遊總覽</a>
+      <span class="badge-top">✈️ 2026 KYUSHU TRIP • 6 DAYS 5 NIGHTS</span>
+    </div>
+    <h1>2026 九州自由行｜福岡・由布院・熊本</h1>
+    <p>2026/12/15（二）– 12/20（日）｜成員 : 安安 &amp; 何何</p>
+    <div class="hero-actions">
+      <button type="button" class="btn-allergy-hero" onclick="openAllergyModal()">🦐 點餐必備：日文海水蝦過敏小卡</button>
+      <button type="button" class="btn-share-hero" onclick="sharePage()">📤 分享行程</button>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-bar">
+  <div class="nav-inner" id="navTabs">
+    <button type="button" class="tab-btn active" data-filter="all">全部總覽</button>
+    <button type="button" class="tab-btn" data-filter="overview">行前＆過敏</button>
+    <button type="button" class="tab-btn" data-filter="day1">Day 1 (12/15)</button>
+    <button type="button" class="tab-btn" data-filter="day2">Day 2 (12/16)</button>
+    <button type="button" class="tab-btn" data-filter="day3">Day 3 (12/17)</button>
+    <button type="button" class="tab-btn" data-filter="day4">Day 4 (12/18)</button>
+    <button type="button" class="tab-btn" data-filter="day5">Day 5 (12/19)</button>
+    <button type="button" class="tab-btn" data-filter="day6">Day 6 (12/20)</button>
+  </div>
+</nav>
+
+<main class="container">
+  <section class="section-block" data-section="overview">
+    <div class="overview-grid">
+      <div class="card">
+        <div class="card-title">🛫 星宇航空航班資訊</div>
+        <div class="info-row"><strong>訂位代號：</strong><span class="copy-chip" onclick="copyText('DEOKYR')">DEOKYR 📋</span></div>
+        <div class="info-row"><strong>去程 12/15（二）：</strong>JX842｜07:45 桃園 T1 → 11:00 福岡機場</div>
+        <div class="info-row"><strong>回程 12/20（日）：</strong>JX847｜11:45 熊本機場 → 13:25 桃園 T1</div>
+      </div>
+      <div class="card">
+        <div class="card-title">🏨 住宿安排（共 5 晚）</div>
+        <div class="info-row"><strong>12/15–17 (2晚)：</strong>博多東急REI飯店 <span class="copy-chip" onclick="copyText('1778456323')">Agoda: 1778456323 📋</span></div>
+        <div class="info-row"><strong>12/17–18 (1晚)：</strong>由布院溫泉 榎屋旅館（15:00–18:00 入住）<span class="copy-chip" onclick="copyText('22315099742611')">Rakuten: 22315099742611 📋</span></div>
+        <div class="info-row"><strong>12/18–20 (2晚)：</strong>相鐵GRAND FRESA 熊本（下通商圈旁）</div>
+      </div>
+      <div class="card">
+        <div class="card-title">🎫 交通票券與預訂</div>
+        <div class="info-row"><strong>KKday JR 訂單：</strong><span class="copy-chip" onclick="copyText('26KK221904320')">26KK221904320 📋</span></div>
+        <div class="info-row"><strong>由布院去程班次：</strong>10:11 博多出發 → 12:27 抵達由布院（提前於博多站綠色窗口或指定席售票機換實體車票）</div>
+      </div>
+    </div>
+    <div class="allergy-banner">
+      <div>
+        <h3>🦐 飲食過敏提醒：海水蝦過敏（海老アレルギー）</h3>
+        <p>僅需嚴格避開「海水蝦 / 蝦類成分與蝦高湯（えび・エビエキス）」，其餘食材皆可安心享用！</p>
+      </div>
+      <button type="button" class="btn-outline-danger" onclick="openAllergyModal()">放大顯示日文給店員看</button>
+    </div>
+  </section>
+
+  <!-- DAY 1 -->
+  <section class="section-block" data-section="day1">
+    <div class="day-header">
+      <div class="day-tag">Day 1 • 2026/12/15（二）</div>
+      <div class="day-title">抵達福岡 → 博多車站牛丼飯 → LaLaport 鋼彈 → 馬庵このみ</div>
+      <div class="day-sub">宿：博多東急REI飯店（博多站博多口步行 3 分鐘）</div>
+    </div>
+    <div class="timeline">
+      <div class="item-card" data-id="d1-1">
+        <input type="checkbox" class="check-box" onchange="toggleDone('d1-1', this)">
+        <div class="item-body">
+          <div class="item-top"><span class="time-pill">07:45 – 12:30</span><span class="tag-pill">航班＆入境</span></div>
+          <div class="item-title">星宇航空 JX842 抵達福岡機場 → 飯店寄放行李</div>
+          <div class="meta-box">
+            <div><strong>交通：</strong>福岡機場國際線搭免費接駁車至國內線航廈，轉地下鐵機場線至「博多站」（約 15 分鐘）。</div>
+            <div><strong>備註：</strong>順便在博多站 JR 綠色窗口／指定席售票機兌換 Day 3（10:11–12:27）往由布院的實體火車票。</div>
+          </div>
+          <div class="map-links">
+            <a class="map-btn" href="https://maps.google.com/?cid=858454032833655275" target="_blank" rel="noopener">📍 福岡機場國際線</a>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=博多東急REIホテル" target="_blank" rel="noopener">📍 博多東急REI飯店</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-id="d1-2">
+        <input type="checkbox" class="check-box" onchange="toggleDone('d1-2', this)">
+        <div class="item-body">
+          <div class="item-top"><span class="time-pill">12:30 – 14:15</span><span class="tag-pill tag-saved">⭐ 指定牛丼午餐</span></div>
+          <div class="item-title">午餐｜博多車站牛丼飯（牛心 駅前店 ／ 松屋 ／ すき家）</div>
+          <div class="item-desc">抵達第一餐快速補充能量！博多東急REI飯店步行 2–4 分鐘即達「牛心 駅前店」與「松屋 博多站前店」，快速出餐不排隊，吃完直接搭車逛街。</div>
+          <div class="warn-note">⚠️ 營業時間提醒：博多站筑紫口名店「Musashi 黑毛和牛牛まぶし」每週二公休，若想吃已幫你排進 Day 2 晚餐備選！</div>
+          <div class="allergy-note">🦐 過敏提醒：日式牛丼為純牛肉＋洋蔥醬汁，不含蝦類成分，放心享用。</div>
+          <div class="map-links">
+            <a class="map-btn" href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ3fWGqseRQTURM1MDChM4zy0" target="_blank" rel="noopener">📍 牛心 駅前店</a>
+            <a class="map-btn" href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJD1kPBL-RQTURdDQylhc_kCs" target="_blank" rel="noopener">📍 松屋 博多站前店</a>
+            <a class="map-btn" href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJC4BoTLqRQTUR2tKDXiN_n9E" target="_blank" rel="noopener">📍 すき家 博多站前四丁目店</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-id="d1-3">
+        <input type="checkbox" class="check-box" onchange="toggleDone('d1-3', this)">
+        <div class="item-body">
+          <div class="item-top"><span class="time-pill">14:45 – 17:15</span><span class="tag-pill">購物＆鋼彈</span></div>
+          <div class="item-title">LaLaport 福岡購物中心 ＆ 1:1 實物大 ν鋼彈</div>
+          <div class="meta-box">
+            <div><strong>交通：</strong>博多站搭 JR 鹿兒島本線 1 站至「竹下站」步行約 9 分鐘，或於博多巴士總站搭直達公車。</div>
+            <div><strong>看點：</strong>廣場拍 1:1 實物大 RX-93ff ν鋼彈立像、逛 4F 鋼彈基地與 Jump Shop。</div>
+          </div>
+          <div class="map-links">
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=三井ショッピングパーク+ららぽーと福岡" target="_blank" rel="noopener">📍 LaLaport 福岡</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-id="d1-4">
+        <input type="checkbox" class="check-box" onchange="toggleDone('d1-4', this)">
+        <div class="item-body">
+          <div class="item-top"><span class="time-pill">18:00 – 20:00</span><span class="tag-pill">指定美食</span></div>
+          <div class="item-title">晚餐｜馬料理専門店 馬庵このみ 福岡店</div>
+          <div class="item-desc">享用熊本直送極品馬肉刺身拼盤、櫻花肉壽喜燒與炭烤馬肉料理。</div>
+          <div class="meta-box">
+            <div><strong>交通：</strong>回博多站轉乘福岡地下鐵機場線直達「藤崎站」，4 號出口步行約 3 分鐘（早良區百道 2-7-28）。</div>
+          </div>
+          <div class="allergy-note">🦐 過敏提醒：全馬肉料理不含蝦類，點單品前確認沾醬與湯底無蝦高湯即可。</div>
+          <div class="map-links">
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=馬料理専門店+馬庵このみ+福岡店" target="_blank" rel="noopener">📍 馬庵このみ 福岡店</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-id="d1-5">
+        <input type="checkbox" class="check-box" onchange="toggleDone('d1-5', this)">
+        <div class="item-body">
+          <div class="item-top"><span class="time-pill">20:30 – 22:00</span><span class="tag-pill">夜景＆宵夜</span></div>
+          <div class="item-title">中洲屋台街散步 ＆ 返回飯店辦理入住</div>
+          <div class="allergy-note">🦐 過敏提醒：屋台點關東煮或燒鳥時，避開炸蝦天婦羅與蝦類串燒。</div>
+          <div class="map-links">
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=中洲屋台横丁" target="_blank" rel="noopener">📍 中洲屋台街</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY 2 -->
+  <section class="section-block" data-section="day2">
+    <div class="day-header">
+      <div class="day-tag">Day 2 • 2026/12/16（三）</div>
+      <div class="day-title">大濠公園晨跑 → 炉端ノいとおかし朝食 → FUK COFFEE Parks 布丁 → 太宰府 → 天神購物</div>
+      <div class="day-sub">宿：博多東急REI飯店（今晚整理明日退房行李）</div>
+    </div>
+    <div class="timeline">
+      <div class="item-card" data-id="d2-1">
+        <input type="checkbox" class="check-box" onchange="toggleDone('d2-1', this)">
+        <div class="item-body">
+          <div class="item-top"><span class="time-pill">06:45 – 08:00</span><span class="tag-pill tag-saved">⭐ 地圖收藏 • 晨跑</span></div>
+          <div class="item-title">大濠公園環湖晨跑</div>
+          <div class="item-desc">福岡市中心最美的水景跑道，環湖一圈約 2 公里，平緩好跑、晨間空氣清新。</div>
+          <div class="meta-box">
+            <div><strong>交通：</strong>博多站搭地下鐵機場線至「大濠公園站」3 號或 6 號出口即達（車程約 9 分鐘）。</div>
+          </div>
+          <div class="map-links">
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=大濠公園+福岡" target="_blank" rel="noopener">📍 大濠公園</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-id="d2-2">
+        <input type="checkbox" class="check-box" onchange="toggleDone('d2-2', this)">
+        <div class="item-body">
+          <div class="item-top"><span class="time-pill">08:00 – 09:45</span><span class="tag-pill tag-saved">⭐ 指定朝食＆布丁</span></div>
+          <div class="item-title">晨跑後早餐｜Robata no Ito Okashi（炉端ノいとおかし）→ FUK COFFEE Parks 吃布丁</div>
+          <div class="item-desc">跑完步直接散步到大濠公園南側的「炉端ノいとおかし」（08:00 開門）享用現炊土鍋銀シャリ白飯與炭烤日式朝食，吃完再散步到大濠公園北側的「FUK COFFEE Parks」（08:00 開門）吃招牌硬布丁配拿鐵！</div>
+          <div class="meta-box">
+            <div><strong>路線：</strong>大濠公園南側（六本松 2-3-13）吃早餐 → 穿過大濠公園散步至北側荒戶（1-4-20）喝咖啡吃布丁 → 搭地下鐵回博多飯店沖澡整裝。</div>
+          </div>
+          <div class="allergy-note">🦐 過敏提醒：炉端ノいとおかし主打炭烤鮭魚、鯖魚與明太子土鍋飯，點餐時確認小菜與味噌湯無蝦類即可。</div>
+          <div class="map-links">
+            <a class="map-btn" href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJP4BrBgCTQTUREyKl7OZ84fs" target="_blank" rel="noopener">📍 Robata no Ito Okashi</a>
+            <a class="map-btn" href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJP6OrknOTQTURP591y_0Qrow" target="_blank" rel="noopener">📍 FUK COFFEE Parks</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-id="d2-3">
+        <input type="checkbox" class="check-box" onchange="toggleDone('d2-3', this)">
+        <div class="item-body">
+          <div class="item-top"><span class="time-pill">10:30 – 12:45</span><span class="tag-pill">經典景點</span></div>
+          <div class="item-title">太宰府天滿宮參拜、隈研吾星巴克、表參道梅枝餅</div>
+          <div class="meta-box">
+            <div><strong>交通：</strong>博多巴士總站 1 樓 11 號月台搭西鐵「旅人號」直達巴士（約 40 分鐘）；回程搭西鐵電車至二日市轉天神大牟田線直達「西鐵福岡（天神）站」。</div>
+          </div>
+          <div class="map-links">
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=太宰府天満宮" target="_blank" rel="noopener">📍 太宰府天滿宮</a>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=スターバックスコーヒー+太宰府天満宮表参道店" target="_blank" rel="noopener">📍 隈研吾星巴克</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-id="d2-4">
+        <input type="checkbox" class="check-box" onchange="toggleDone('d2-4', this)">
+        <div class="item-body">
+          <div class="item-top"><span class="time-pill">13:15 – 14:45</span><span class="tag-pill">指定美食 • 午餐限定</span></div>
+          <div class="item-title">午餐｜鉄板焼酒場 いくら 天神今泉店</div>
+          <div class="item-desc">享用超人氣「肉球漢堡排蛋包飯（オムバーグ）」，現煎鐵板漢堡排＋滑嫩歐姆蛋。</div>
+          <div class="warn-note">⚠️ 重要提醒：烙印狗掌印的招牌漢堡排蛋包飯為「午餐時段（11:30–15:00）」限定提供，務必在 14:30 前入店！</div>
+          <div class="allergy-note">🦐 過敏提醒：點漢堡排蛋包飯無蝦類；若加點鐵板海鮮單品請避開蝦子。</div>
+          <div class="map-links">
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=鉄板焼酒場+いくら+天神今泉店" target="_blank" rel="noopener">📍 鉄板焼酒場 いくら 天神今泉店</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-id="d2-5">
+        <input type="checkbox" class="check-box" onchange="toggleDone('d2-5', this)">
+        <div class="item-body">
+          <div class="item-top"><span class="time-pill">15:00 – 18:00</span><span class="tag-pill tag-saved">⭐ 地圖收藏串聯</span></div>
+          <div class="item-title">天神商圈購物地圖巡禮：I'm donut? → 天神地下街 → PARCO 新館 → Mina 天神</div>
+          <div class="item-desc">由南往北一路順逛所有地圖收藏的甜點與商場，不走回頭路！</div>
+          <div class="map-links">
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=I'm+donut+福岡店" target="_blank" rel="noopener">📍 I'm donut? 福岡店</a>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=福岡PARCO+新館" target="_blank" rel="noopener">📍 PARCO 福岡新館</a>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=ミーナ天神" target="_blank" rel="noopener">📍 Mina 天神</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-id="d2-6">
+        <input type="checkbox" class="check-box" onchange="toggleDone('d2-6', this)">
+        <div class="item-body">
+          <div class="item-top"><span class="time-pill">18:15 – 21:30</span><span class="tag-pill tag-saved">⭐ 地圖收藏 • 晚餐</span></div>
+          <div class="item-title">The Full Full Hakata 買明太子法國麵包 → 博多運河城水舞 ＆ 華味鳥水炊雞肉鍋（或 Musashi 黑毛和牛丼）</div>
+          <div class="meta-box">
+            <div><strong>動線：</strong>天神搭地下鐵七隈線至「櫛田神社前站」，先買出爐的 <strong>The Full Full Hakata</strong>（週三正常營業至 19:00），逛<strong>博多運河城</strong>夜間水舞。</div>
+            <div><strong>晚餐二選一：</strong>博多華味鳥水炊雞肉鍋，或回博多站筑紫口吃 <strong>Musashi 黑毛和牛牛まぶし</strong>（週三正常營業 17:30–21:00）。</div>
+          </div>
+          <div class="allergy-note">🦐 過敏提醒：水炊雞肉鍋（純雞湯）與黑毛和牛丼皆無蝦類成分，可安心享用！</div>
+          <div class="map-links">
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=The+Full+Full+Hakata" target="_blank" rel="noopener">📍 The Full Full Hakata</a>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=キャナルシティ博多" target="_blank" rel="noopener">📍 博多運河城</a>
+            <a class="map-btn" href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJwcmBwZ2RQTURpei8nRI6s4A" target="_blank" rel="noopener">📍 Musashi 黑毛和牛丼</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY 3 -->
+  <section class="section-block" data-section="day3">
+    <div class="day-header">
+      <div class="day-tag">Day 3 • 2026/12/17（四）</div>
+      <div class="day-title">博多（10:11）→ 由布院（12:27）→ 湯之坪街道 ＆ 金鱗湖 → 入住榎屋旅館</div>
+      <div class="day-sub">宿：由布院溫泉 榎屋旅館（務必於 15:00–18:00 辦理入住）</div>
+    </div>
+    <div class="timeline">
+      <div class="item-card" data-id="d3-1">
+        <input type="checkbox" class="check-box" onchange="toggleDone('d3-1', this)">
+        <div class="item-body">
+          <div class="item-top"><span class="time-pill">08:30 – 12:27</span><span class="tag-pill">JR 景觀列車</span></div>
+          <div class="item-title">早餐（博多站牛丼／麵包）→ 搭乘 10:11 JR 特急前往由布院</div>
+          <div class="meta-box">
+            <div><strong>班次與訂單：</strong>10:11 博多站發車 → 12:27 抵達由布院站（KKday 訂單：26KK221904320，建議 09:45 前抵達月台拍照）。</div>
+            <div><strong>行李秘訣：</strong>抵達由布院站後，可至車站旁「由布院站前巴士中心」使用行李託運（ゆふいんチッキ，約 600–800 円），直接幫你把大行李送到榎屋旅館！</div>
+          </div>
+          <div class="map-links">
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=由布院駅" target="_blank" rel="noopener">📍 由布院站</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-id="d3-2">
+        <input type="checkbox" class="check-box" onchange="toggleDone('d3-2', this)">
+        <div class="item-body">
+          <div class="item-top"><span class="time-pill">12:45 – 16:30</span><span class="tag-pill">溫泉街散步</span></div>
+          <div class="item-title">由布釜飯心午餐 → 湯之坪街道 → Yufuin Floral Village → 金鱗湖</div>
+          <div class="item-desc">品嚐由布院必吃「豐後牛釜飯」或「地雞釜飯」，沿湯之坪街道吃金賞可樂餅、Milch 半熟起司蛋糕、史努比茶屋，漫步至金鱗湖。</div>
+          <div class="allergy-note">🦐 過敏提醒：豐後牛／地雞釜飯與起司蛋糕皆不含蝦類；可樂餅請選「牛肉」或「起司」口味（避開鮮蝦奶油口味）。</div>
+          <div class="map-links">
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=由布まぶし+心+駅前支店" target="_blank" rel="noopener">📍 由布釜飯 心</a>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=湯の坪街道" target="_blank" rel="noopener">📍 湯之坪街道</a>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=金鱗湖" target="_blank" rel="noopener">📍 金鱗湖</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-id="d3-3">
+        <input type="checkbox" class="check-box" onchange="toggleDone('d3-3', this)">
+        <div class="item-body">
+          <div class="item-top"><span class="time-pill">16:30 – 21:00</span><span class="tag-pill">溫泉旅宿</span></div>
+          <div class="item-title">入住「由布院溫泉 榎屋旅館」＆ 享受私人溫泉</div>
+          <div class="meta-box">
+            <div><strong>訂房資訊：</strong>Rakuten 訂單 22315099742611｜日式西式河景禁菸房（含私人溫泉＋隔日日式早餐），現場付款 ¥30,519 ＋ 泡湯稅 ¥250。</div>
+            <div><strong>提醒：</strong>入住時間限制為 15:00–18:00，傍晚建議先在湯之坪街道買好晚餐或甜點帶回旅館享用（由布院晚間多數店家 17:30 後打烊）。</div>
+          </div>
+          <div class="map-links">
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=湯布院温泉+榎屋旅館" target="_blank" rel="noopener">📍 榎屋旅館</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY 4 -->
+  <section class="section-block" data-section="day4">
+    <div class="day-header">
+      <div class="day-tag">Day 4 • 2026/12/18（五）</div>
+      <div class="day-title">金鱗湖晨霧 → 由布院移動至熊本 → 熊本城 → 勝烈亭 新市街本店</div>
+      <div class="day-sub">宿：相鐵GRAND FRESA 熊本（下通商店街旁）</div>
+    </div>
+    <div class="timeline">
+      <div class="item-card" data-id="d4-1">
+        <input type="checkbox" class="check-box" onchange="toggleDone('d4-1', this)">
+        <div class="item-body">
+          <div class="item-top"><span class="time-pill">07:30 – 10:30</span><span class="tag-pill">晨霧＆早餐</span></div>
+          <div class="item-title">金鱗湖夢幻晨霧散步 → 享用榎屋旅館日式早餐 → 退房</div>
+          <div class="allergy-note">🦐 過敏提醒：辦理入住時可先出示日文過敏小卡，請旅館協助確認隔日早餐無蝦類。</div>
+          <div class="map-links">
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=金鱗湖" target="_blank" rel="noopener">📍 金鱗湖</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-id="d4-2">
+        <input type="checkbox" class="check-box" onchange="toggleDone('d4-2', this)">
+        <div class="item-body">
+          <div class="item-top"><span class="time-pill">11:00 – 14:15</span><span class="tag-pill">跨城移動＆入住</span></div>
+          <div class="item-title">由布院出發前往熊本 → 「相鐵GRAND FRESA 熊本」寄放行李</div>
+          <div class="meta-box">
+            <div><strong>交通：</strong>由布院搭 JR 久大本線特急至「久留米站」，轉乘九州新幹線至「熊本站」（約 2 小時 30 分），再轉熊本市電至「辛島町」或「花畑町」步行 3 分鐘即達飯店。</div>
+          </div>
+          <div class="map-links">
+            <a class="map-btn" href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ9TUQYMX1QDUR-5N-rNfOTOY" target="_blank" rel="noopener">📍 相鐵GRAND FRESA 熊本</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-id="d4-3">
+        <input type="checkbox" class="check-box" onchange="toggleDone('d4-3', this)">
+        <div class="item-body">
+          <div class="item-top"><span class="time-pill">14:45 – 17:30</span><span class="tag-pill">日本三名城</span></div>
+          <div class="item-title">熊本城天守閣 ＆ 櫻之馬場 城彩苑</div>
+          <div class="meta-box">
+            <div><strong>交通：</strong>從飯店步行約 10–12 分鐘即可抵達城彩苑與熊本城入口（最後入園通常為 16:30，建議 15:00 前抵達）。</div>
+          </div>
+          <div class="map-links">
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=熊本城" target="_blank" rel="noopener">📍 熊本城</a>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=桜の馬場+城彩苑" target="_blank" rel="noopener">📍 櫻之馬場 城彩苑</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-id="d4-4">
+        <input type="checkbox" class="check-box" onchange="toggleDone('d4-4', this)">
+        <div class="item-body">
+          <div class="item-top"><span class="time-pill">18:00 – 20:30</span><span class="tag-pill tag-saved">⭐ 指定米其林推薦</span></div>
+          <div class="item-title">晚餐｜勝烈亭 新市街本店（鹿兒島六白黑豚炸豬排）</div>
+          <div class="item-desc">米其林指南推薦名店，距離相鐵GRAND FRESA 熊本步行僅約 4 分鐘！厚切黑豚酥脆多汁，搭配無限續加的高麗菜絲與白飯（營業至 21:30）。</div>
+          <div class="allergy-note">🦐 過敏提醒：請點純「黑豚腰內肉／里肌肉炸豬排（ヒレカツ・ロースカツ）」，避開「大蝦炸豬排拼盤（海老フライ）」。</div>
+          <div class="map-links">
+            <a class="map-btn" href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJq6pWfnL0QDURDLSaMP-qb3k" target="_blank" rel="noopener">📍 勝烈亭 新市街本店</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY 5 -->
+  <section class="section-block" data-section="day5">
+    <div class="day-header">
+      <div class="day-tag">Day 5 • 2026/12/19（六）</div>
+      <div class="day-title">水前寺成趣園 → 阿蘇赤牛丼 → 熊本熊部長辦公室＆上下通購物 → 熊本拉麵黑亭 下通店</div>
+      <div class="day-sub">宿：相鐵GRAND FRESA 熊本（今晚整理行李，準備明日早班機）</div>
+    </div>
+    <div class="timeline">
+      <div class="item-card" data-id="d5-1">
+        <input type="checkbox" class="check-box" onchange="toggleDone('d5-1', this)">
+        <div class="item-body">
+          <div class="item-top"><span class="time-pill">09:30 – 11:30</span><span class="tag-pill">日式庭園</span></div>
+          <div class="item-title">水前寺成趣園（迷你富士山回遊式庭園）</div>
+          <div class="meta-box">
+            <div><strong>交通：</strong>搭乘熊本市電至「水前寺公園」站步行約 4 分鐘。</div>
+          </div>
+          <div class="map-links">
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=水前寺成趣園" target="_blank" rel="noopener">📍 水前寺成趣園</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-id="d5-2">
+        <input type="checkbox" class="check-box" onchange="toggleDone('d5-2', this)">
+        <div class="item-body">
+          <div class="item-top"><span class="time-pill">12:00 – 14:30</span><span class="tag-pill">阿蘇名物</span></div>
+          <div class="item-title">午餐｜あか牛Dining yoka-yoka（阿蘇赤牛丼）</div>
+          <div class="item-desc">半熟溫泉蛋搭配粉嫩低脂的阿蘇赤牛牛排丼，就在 SAKURA MACHI 商場內，離飯店步行約 5 分鐘。</div>
+          <div class="allergy-note">🦐 過敏提醒：阿蘇赤牛丼為純牛肉＋溫泉蛋料理，不含蝦類成分。</div>
+          <div class="map-links">
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=あか牛Dining+yoka-yoka+サクラマチクマモト" target="_blank" rel="noopener">📍 あか牛Dining yoka-yoka</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-id="d5-3">
+        <input type="checkbox" class="check-box" onchange="toggleDone('d5-3', this)">
+        <div class="item-body">
+          <div class="item-top"><span class="time-pill">14:30 – 18:30</span><span class="tag-pill">購物採買</span></div>
+          <div class="item-title">鶴屋百貨（熊本熊部長辦公室）＆ 上通・下通商店街・SAKURA MACHI</div>
+          <div class="item-desc">看熊本熊部長現場表演（週六通常 11:00 / 15:00 場次，建議提前 30 分鐘排隊）、最後採買藥妝與熊本伴手禮，隨時可把戰利品放回相鐵飯店。</div>
+          <div class="map-links">
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=くまモンスクエア" target="_blank" rel="noopener">📍 熊本熊廣場</a>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=下通商店街+熊本" target="_blank" rel="noopener">📍 下通商店街</a>
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=SAKURA+MACHI+Kumamoto" target="_blank" rel="noopener">📍 SAKURA MACHI</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-id="d5-4">
+        <input type="checkbox" class="check-box" onchange="toggleDone('d5-4', this)">
+        <div class="item-body">
+          <div class="item-top"><span class="time-pill">19:00 – 20:30</span><span class="tag-pill tag-saved">⭐ 指定熊本拉麵</span></div>
+          <div class="item-title">晚餐｜熊本拉麵黑亭 熊本下通店</div>
+          <div class="item-desc">距離相鐵GRAND FRESA 熊本步行僅 1 分鐘！熊本代表性老字號豚骨拉麵，濃郁湯頭加上焦香蒜油與雙蛋黃叉燒麵（營業至 23:00）。</div>
+          <div class="allergy-note">🦐 過敏提醒：豚骨與焦蒜湯底無蝦類成分，放心享用。</div>
+          <div class="map-links">
+            <a class="map-btn" href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJVVXJfgn0QDUR9QDNToO5m74" target="_blank" rel="noopener">📍 熊本拉麵黑亭 熊本下通店</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAY 6 -->
+  <section class="section-block" data-section="day6">
+    <div class="day-header">
+      <div class="day-tag">Day 6 • 2026/12/20（日）</div>
+      <div class="day-title">前往熊本機場 → 星宇航空 JX847（11:45）平安返台</div>
+      <div class="day-sub">建議最晚 09:45 前抵達熊本機場辦理報到與退稅</div>
+    </div>
+    <div class="timeline">
+      <div class="item-card" data-id="d6-1">
+        <input type="checkbox" class="check-box" onchange="toggleDone('d6-1', this)">
+        <div class="item-body">
+          <div class="item-top"><span class="time-pill">08:30 – 09:45</span><span class="tag-pill">機場交通</span></div>
+          <div class="item-title">搭乘熊本機場利木津巴士前往「阿蘇熊本機場」</div>
+          <div class="meta-box">
+            <div><strong>交通：</strong>從飯店步行至「通町筋」或「熊本櫻町巴士總站（SAKURA MACHI）」搭乘利木津巴士，約 40–45 分鐘直達航廈。</div>
+          </div>
+          <div class="map-links">
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=阿蘇くまもと空港" target="_blank" rel="noopener">📍 阿蘇熊本機場</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="item-card" data-id="d6-2">
+        <input type="checkbox" class="check-box" onchange="toggleDone('d6-2', this)">
+        <div class="item-body">
+          <div class="item-top"><span class="time-pill">11:45 – 13:25</span><span class="tag-pill">返程航班</span></div>
+          <div class="item-title">星宇航空 JX847｜熊本機場 → 桃園機場 T1</div>
+          <div class="meta-box">
+            <div><strong>訂位代號：</strong>DEOKYR｜航程約 2 小時 40 分，平安回家！</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="allergyModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeAllergyModal()">
+  <div class="modal-card">
+    <div class="modal-jp-title">⚠️ 海老（えび）アレルギーがあります</div>
+    <div class="modal-jp-box">
+      すみません、<strong>海老（えび）アレルギー</strong>があります。<br><br>
+      料理やスープ、調味料（エビエキスなど）に<strong>海老（えび）</strong>が含まれていないか確認していただけますか？<br><br>
+      ※海老以外の食材は大丈夫です。よろしくお願いいたします。
+    </div>
+    <div class="modal-zh">
+      <strong>中文對照：</strong>不好意思，我有<strong>蝦子過敏</strong>。請問這道料理、湯頭或調味料（如蝦高湯粉）中是否含有蝦類成分？除了蝦子以外的食材都可以吃，謝謝您！
+    </div>
+    <button type="button" class="btn-close-modal" onclick="closeAllergyModal()">關閉小卡</button>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+  const STORAGE_KEY = 'kyushu_trip_2026_done';
+  function getDoneState() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) { return {}; }
+  }
+  function saveDoneState(state) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function toggleDone(id, checkbox) {
+    const state = getDoneState();
+    state[id] = checkbox.checked;
+    saveDoneState(state);
+    const card = checkbox.closest('.item-card');
+    if (card) card.classList.toggle('done', checkbox.checked);
+  }
+  function initChecklist() {
+    const state = getDoneState();
+    document.querySelectorAll('.item-card').forEach(card => {
+      const id = card.getAttribute('data-id');
+      const cb = card.querySelector('.check-box');
+      if (id && cb && state[id]) {
+        cb.checked = true;
+        card.classList.add('done');
+      }
+    });
+  }
+  document.getElementById('navTabs').addEventListener('click', function(e) {
+    const btn = e.target.closest('.tab-btn');
+    if (!btn) return;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.getAttribute('data-filter');
+    document.querySelectorAll('.section-block').forEach(sec => {
+      if (filter === 'all' || sec.getAttribute('data-section') === filter) {
+        sec.classList.remove('hidden');
+      } else {
+        sec.classList.add('hidden');
+      }
+    });
+  });
+  function openAllergyModal() { document.getElementById('allergyModal').classList.remove('hidden'); }
+  function closeAllergyModal() { document.getElementById('allergyModal').classList.add('hidden'); }
+  function sharePage() {
+    const url = 'https://ann-tai.github.io/Trip/kyushu-2026/';
+    if (navigator.share) {
+      navigator.share({ title: '2026 九州自由行｜福岡・由布院・熊本', url: url }).catch(function(err) {
+        if (err.name !== 'AbortError') copyText(url);
+      });
+    } else {
+      copyText(url);
+    }
+  }
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.remove('hidden');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2200);
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast('已複製：' + text)).catch(() => fallbackCopy(text));
+    } else { fallbackCopy(text); }
+  }
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); showToast('已複製：' + text); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  initChecklist();
+</script>
+</body>
+</html>

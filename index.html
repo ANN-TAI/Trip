@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>安安｜ANN TAI TRAVEL ARCHIVE</title>
+<style>
+  :root {
+    --bg: #faf8f5; --surface: #ffffff; --surface-soft: #f3efe8;
+    --text: #1c1917; --text-muted: #57534e; --text-light: #78716c;
+    --border: #e7e5e4; --accent: #0f766e; --accent-dark: #115e59;
+    --accent-soft: #f0fdfa; --accent-border: #99f6e4;
+    --radius: 16px; --shadow: 0 4px 16px rgba(28, 25, 23, 0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 56px; }
+  .hero { background: linear-gradient(135deg, #1c1917 0%, #292524 58%, #115e59 100%); color: #fff; padding: 34px 20px 30px; }
+  .hero-inner { max-width: 960px; margin: 0 auto; }
+  .hero-kicker { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 999px; font-size: 12px; letter-spacing: 0.08em; margin-bottom: 12px; }
+  .hero h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 8px; }
+  .hero p { font-size: 14.5px; color: #d6d3d1; max-width: 620px; margin-bottom: 18px; }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .share-hero-btn { display: inline-flex; align-items: center; gap: 8px; background: #14b8a6; color: #042f2e; border: none; padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 14px rgba(20, 184, 166, 0.35); transition: transform 0.15s ease, background 0.15s ease; }
+  .share-hero-btn:hover { background: #2dd4bf; transform: translateY(-1px); }
+  .url-pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(0,0,0,0.32); border: 1px solid rgba(255,255,255,0.2); padding: 9px 14px; border-radius: 999px; font-family: monospace; font-size: 12.5px; color: #99f6e4; cursor: pointer; }
+  .container { max-width: 960px; margin: 0 auto; padding: 24px 16px 0; }
+  .section-label { font-size: 13px; font-weight: 800; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
+  .featured-card { display: block; text-decoration: none; color: inherit; background: var(--surface); border: 1.5px solid var(--accent-border); border-radius: 20px; overflow: hidden; box-shadow: 0 10px 28px rgba(15, 118, 110, 0.1); margin-bottom: 32px; transition: transform 0.18s ease, box-shadow 0.18s ease; }
+  .featured-card:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(15, 118, 110, 0.16); }
+  .featured-banner { background: linear-gradient(120deg, #0f766e 0%, #115e59 55%, #1c1917 100%); color: #fff; padding: 22px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+  .status-badge { display: inline-flex; align-items: center; gap: 6px; background: #fef3c7; color: #92400e; font-size: 12px; font-weight: 800; padding: 4px 11px; border-radius: 999px; margin-bottom: 8px; }
+  .featured-banner h2 { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+  .featured-banner .sub { font-size: 13.5px; color: #ccfbf1; }
+  .featured-body { padding: 20px 24px; }
+  .trip-meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .meta-item { background: var(--surface-soft); padding: 10px 14px; border-radius: 12px; font-size: 13px; color: var(--text-muted); }
+  .meta-item strong { display: block; color: var(--text); font-size: 12px; margin-bottom: 2px; }
+  .featured-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #fff; text-decoration: none; font-size: 14.5px; font-weight: 700; padding: 12px 20px; border-radius: 12px; border: none; cursor: pointer; box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25); }
+  .btn-secondary { display: inline-flex; align-items: center; gap: 6px; background: var(--surface-soft); color: var(--text); border: 1px solid var(--border); font-size: 13.5px; font-weight: 600; padding: 11px 16px; border-radius: 12px; cursor: pointer; text-decoration: none; }
+  .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .filter-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .filter-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
+  .dest-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease; }
+  .dest-card:hover { transform: translateY(-2px); border-color: #a8a29e; }
+  .dest-card.hidden { display: none; }
+  .dest-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+  .dest-icon { font-size: 30px; line-height: 1; }
+  .dest-tag { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--surface-soft); color: var(--text-muted); }
+  .dest-title { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+  .dest-en { font-size: 12px; color: var(--text-light); font-family: monospace; margin-bottom: 8px; }
+  .dest-desc { font-size: 13.5px; color: var(--text-muted); margin-bottom: 14px; }
+  .dest-footer { padding-top: 10px; border-top: 1px dashed var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-light); font-family: monospace; }
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+  .modal-backdrop.hidden { display: none; }
+  .modal-card { background: #fff; max-width: 440px; width: 100%; border-radius: 18px; padding: 24px 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.25); }
+  .modal-title { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+  .modal-sub { font-size: 13.5px; color: var(--text-muted); margin-bottom: 14px; }
+  .url-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-family: monospace; font-size: 12.5px; color: var(--accent-dark); word-break: break-all; margin-bottom: 14px; }
+  .modal-actions { display: flex; flex-direction: column; gap: 8px; }
+  .btn-modal { width: 100%; padding: 11px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; border: none; }
+  .btn-modal-primary { background: var(--accent); color: #fff; }
+  .btn-modal-secondary { background: var(--surface-soft); color: var(--text); border: 1px solid var(--border); }
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #1c1917; color: #fff; padding: 9px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; z-index: 120; }
+  .toast.hidden { display: none; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-kicker">✈️ ANN TAI TRAVEL ARCHIVE</div>
+    <h1>安安｜旅遊手冊總覽</h1>
+    <p>收錄每一次出發的完整行程、交通班次、地圖收藏與美食筆記。</p>
+    <div class="hero-actions">
+      <button type="button" class="share-hero-btn" id="shareBtn" onclick="handleShare()">
+        <span>📤</span>
+        <span id="shareBtnText">分享網站給朋友</span>
+      </button>
+      <div class="url-pill" id="copyMainPill" onclick="copyText('https://ann-tai.github.io/Trip/')">
+        📋 https://ann-tai.github.io/Trip/
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <div class="section-label"><span>🔥 UPCOMING TRIP • 即將出發</span></div>
+  <a class="featured-card" href="./kyushu-2026/">
+    <div class="featured-banner">
+      <div>
+        <div class="status-badge">已規劃完成 • 2026/12/15 – 12/20</div>
+        <h2>🇯🇵 2026 九州自由行｜福岡・由布院・熊本</h2>
+        <div class="sub">6 天 5 夜完整互動行程手冊（成員：安安 &amp; 何何）</div>
+      </div>
+    </div>
+    <div class="featured-body">
+      <div class="trip-meta-grid">
+        <div class="meta-item"><strong>🛫 航班（DEOKYR）</strong>星宇 JX842 去福岡 / JX847 熊本回</div>
+        <div class="meta-item"><strong>🏨 住宿（5 晚）</strong>博多東急REI・由布院榎屋旅館・相鐵熊本</div>
+        <div class="meta-item"><strong>🗺️ 精選亮點</strong>大濠公園晨跑・太宰府・由布院・熊本城</div>
+      </div>
+      <div class="featured-actions">
+        <span class="btn-primary">開啟完整行程手冊 →</span>
+        <button type="button" class="btn-secondary" onclick="event.preventDefault(); event.stopPropagation(); copyText('https://ann-tai.github.io/Trip/kyushu-2026/')">
+          📋 複製九州手冊連結
+        </button>
+      </div>
+    </div>
+  </a>
+
+  <div class="section-label"><span>🌍 BUCKET LIST • 未來旅遊夢想清單</span></div>
+  <div class="filter-bar" id="filterBar">
+    <button type="button" class="filter-btn active" data-cat="all">全部目的地 (6)</button>
+    <button type="button" class="filter-btn" data-cat="asia">亞洲・日本海島 (3)</button>
+    <button type="button" class="filter-btn" data-cat="longhaul">歐美・長程夢想 (3)</button>
+  </div>
+
+  <div class="grid" id="destGrid">
+    <div class="dest-card" data-cat="asia" onclick="openDreamModal('🇹🇭 清邁慢活之旅', 'chiangmai', '古城咖啡廳巡禮、週日夜市、大象友善體驗與泰北料理。')">
+      <div>
+        <div class="dest-top"><span class="dest-icon">🇹🇭</span><span class="dest-tag">待規劃</span></div>
+        <div class="dest-title">清邁</div>
+        <div class="dest-en">Chiang Mai, Thailand</div>
+        <div class="dest-desc">古城咖啡廳巡禮、尼曼區文創小店、週日夜市與清邁近郊山林放空。</div>
+      </div>
+      <div class="dest-footer"><span>.../Trip/chiangmai/</span><span>預覽 ↗</span></div>
+    </div>
+
+    <div class="dest-card" data-cat="asia" onclick="openDreamModal('🎆 長岡祭大花火大會', 'nagaoka', '日本三大花火之一，信濃川河畔震撼天地人煙火與越後湯澤美食。')">
+      <div>
+        <div class="dest-top"><span class="dest-icon">🎆</span><span class="dest-tag">季節限定 • 8月</span></div>
+        <div class="dest-title">長岡煙火</div>
+        <div class="dest-en">Nagaoka Fireworks, Niigata</div>
+        <div class="dest-desc">每年 8/2–8/3 新潟信濃川河畔，必看復興祈願煙火「鳳凰」與正三尺玉。</div>
+      </div>
+      <div class="dest-footer"><span>.../Trip/nagaoka/</span><span>預覽 ↗</span></div>
+    </div>
+
+    <div class="dest-card" data-cat="asia" onclick="openDreamModal('🏝️ 宮古島跳島自駕', 'miyakojima', '宮古藍果凍海、伊良部大橋自駕、與那霸前濱海灘與浮潛體驗。')">
+      <div>
+        <div class="dest-top"><span class="dest-icon">🏝️</span><span class="dest-tag">海島度假</span></div>
+        <div class="dest-title">宮古島</div>
+        <div class="dest-en">Miyakojima, Okinawa</div>
+        <div class="dest-desc">絕美「宮古藍」漸層海岸、跨海大橋兜風、海龜共游與宮古牛燒肉。</div>
+      </div>
+      <div class="dest-footer"><span>.../Trip/miyakojima/</span><span>預覽 ↗</span></div>
+    </div>
+
+    <div class="dest-card" data-cat="longhaul" onclick="openDreamModal('🇺🇸 美國跨州自由行', 'usa', '美西國家公園自駕或紐約城市漫步、MLB 球賽與經典漢堡之旅。')">
+      <div>
+        <div class="dest-top"><span class="dest-icon">🇺🇸</span><span class="dest-tag">長程規劃</span></div>
+        <div class="dest-title">美國</div>
+        <div class="dest-en">United States</div>
+        <div class="dest-desc">美西大峽谷／優勝美地公路旅行，或紐約百老匯、美術館與城市探索。</div>
+      </div>
+      <div class="dest-footer"><span>.../Trip/usa/</span><span>預覽 ↗</span></div>
+    </div>
+
+    <div class="dest-card" data-cat="longhaul" onclick="openDreamModal('🇮🇸 冰島環島追極光', 'iceland', '黃金圈、黑沙灘、藍湖溫泉、冰河湖健行與冬季極光狩獵。')">
+      <div>
+        <div class="dest-top"><span class="dest-icon">🇮🇸</span><span class="dest-tag">極光夢想</span></div>
+        <div class="dest-title">冰島</div>
+        <div class="dest-en">Iceland Ring Road</div>
+        <div class="dest-desc">一號公路環島自駕、傑古沙龍冰河湖、藍湖地熱溫泉與滿天極光。</div>
+      </div>
+      <div class="dest-footer"><span>.../Trip/iceland/</span><span>預覽 ↗</span></div>
+    </div>
+
+    <div class="dest-card" data-cat="longhaul" onclick="openDreamModal('🇲🇻 馬爾地夫水上屋放空', 'maldives', '一島一飯店水上別墅、印度洋浮潛看鯨鯊與無人沙洲日落晚餐。')">
+      <div>
+        <div class="dest-top"><span class="dest-icon">🇲🇻</span><span class="dest-tag">奢華海島</span></div>
+        <div class="dest-title">馬爾地夫</div>
+        <div class="dest-en">Maldives Overwater Villa</div>
+        <div class="dest-desc">一島一飯店水上屋直接跳進珊瑚礁海裡、水上飛機俯瞰環礁美景。</div>
+      </div>
+      <div class="dest-footer"><span>.../Trip/maldives/</span><span>預覽 ↗</span></div>
+    </div>
+  </div>
+</main>
+
+<div id="dreamModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeDreamModal()">
+  <div class="modal-card">
+    <div class="modal-title" id="mTitle">目的地標題</div>
+    <div class="modal-sub" id="mDesc">目的地簡介</div>
+    <div style="font-size:12px;font-weight:700;color:var(--text-muted);margin-bottom:4px;">未來子頁面專屬網址：</div>
+    <div class="url-box" id="mUrl">https://ann-tai.github.io/Trip/...</div>
+    <div class="modal-actions">
+      <button type="button" class="btn-modal btn-modal-primary" id="mCopyUrlBtn">📋 複製未來子頁面網址</button>
+      <button type="button" class="btn-modal btn-modal-secondary" id="mCopyPromptBtn">✨ 複製給 Gemini 的行程規劃指令</button>
+      <button type="button" class="btn-modal btn-modal-secondary" onclick="closeDreamModal()">關閉</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script>
+  const MAIN_URL = 'https://ann-tai.github.io/Trip/';
+
+  function handleShare() {
+    if (navigator.share) {
+      navigator.share({
+        title: '安安｜旅遊手冊總覽',
+        text: '來看看我的旅遊行程規劃！',
+        url: MAIN_URL
+      }).catch(function(err) {
+        if (err.name !== 'AbortError') copyText(MAIN_URL);
+      });
+    } else {
+      copyText(MAIN_URL);
+    }
+  }
+
+  document.getElementById('filterBar').addEventListener('click', function(e) {
+    const btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const cat = btn.getAttribute('data-cat');
+    document.querySelectorAll('.dest-card').forEach(card => {
+      if (cat === 'all' || card.getAttribute('data-cat') === cat) card.classList.remove('hidden');
+      else card.classList.add('hidden');
+    });
+  });
+
+  function openDreamModal(title, slug, desc) {
+    const fullUrl = MAIN_URL + slug + '/';
+    const promptText = '幫我規劃「' + title.replace(/^[^\s]+\s/, '') + '」自由行行程，避開海水蝦過敏食材，並做成單頁 HTML 手冊讓我放在 ' + fullUrl;
+    document.getElementById('mTitle').textContent = title;
+    document.getElementById('mDesc').textContent = desc;
+    document.getElementById('mUrl').textContent = fullUrl;
+    document.getElementById('mCopyUrlBtn').onclick = function() { copyText(fullUrl); };
+    document.getElementById('mCopyPromptBtn').onclick = function() { copyText(promptText); };
+    document.getElementById('dreamModal').classList.remove('hidden');
+  }
+
+  function closeDreamModal() { document.getElementById('dreamModal').classList.add('hidden'); }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.remove('hidden');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2400);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('✅ 已複製網址！');
+        const pill = document.getElementById('copyMainPill');
+        const btnText = document.getElementById('shareBtnText');
+        if (text === MAIN_URL) {
+          if (pill) { pill.textContent = '✅ 已複製網址！'; setTimeout(() => { pill.textContent = '📋 ' + MAIN_URL; }, 2200); }
+          if (btnText) { btnText.textContent = '✅ 已複製網址！'; setTimeout(() => { btnText.textContent = '分享網站給朋友'; }, 2200); }
+        }
+      }).catch(() => fallbackCopy(text));
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast('✅ 已複製網址！');
+    } catch (e) {
+      alert('請長按複製網址：\n' + text);
+    }
+    document.body.removeChild(ta);
+  }
+</script>
+</body>
+</html>
